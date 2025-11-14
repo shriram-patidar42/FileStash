@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: common_header('Login - FileStash')}"></head>
+
+<body class="page-container">
+
+<div class="page-content">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4" style="margin-top: 15vh;">
+
+                <div class="card shadow-lg">
+                    <div class="card-body p-4 p-md-5">
+
+                        <div class="text-center mb-4">
+                            <i class="bi bi-safe" style="font-size: 3rem; color: var(--dropbox-blue);"></i>
+                            <h2 class="h4 mt-2">FileStash Login</h2>
+                        </div>
+
+                        <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                            Invalid username or password.
+                        </div>
+                        <div th:if="${param.logout}" class="alert alert-success" role="alert">
+                            You have been logged out.
+                        </div>
+                        <div th:if="${param.register_success}" class="alert alert-success" role="alert">
+                            Registration successful! Please login.
+                        </div>
+
+                        <form th:action="@{/login}" method="post">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username</label>
+                                <input type="text" class="form-control" id="username" name="username" required autofocus>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 btn-lg">Login</button>
+                        </form>
+                        <hr>
+                        <div class="text-center">
+                            <a th:href="@{/register}" class="d-block">Don't have an account? Register</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> </div> <footer th:replace="~{fragments/header :: footer}"></footer>
+
+<div th:replace="~{fragments/header :: common_scripts}"></div>
+</body>
+</html>

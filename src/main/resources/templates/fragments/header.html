@@ -1,0 +1,1138 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org"-->
+<!--      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">-->
+
+<!--<head th:fragment="common_header(title)">-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1">-->
+<!--    <title th:text="${title} ?: 'FileStash'">FileStash</title>-->
+
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">-->
+<!--    <link rel="preconnect" href="https://fonts.googleapis.com">-->
+<!--    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">-->
+
+<!--    <style>-->
+<!--        :root {-->
+<!--            &#45;&#45;dropbox-blue: #0061ff;-->
+<!--            &#45;&#45;dropbox-bg: #f7f9fa;-->
+<!--            &#45;&#45;dropbox-border: #e6e8eb;-->
+<!--        }-->
+<!--        body {-->
+<!--            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;-->
+<!--            background-color: var(&#45;&#45;dropbox-bg);-->
+<!--            transition: background-color 0.3s ease;-->
+<!--        }-->
+
+<!--        /* Sticky Footer CSS */-->
+<!--        .page-container {-->
+<!--            display: flex;-->
+<!--            flex-direction: column;-->
+<!--            min-height: 100vh;-->
+<!--        }-->
+<!--        .page-content {-->
+<!--            flex-grow: 1;-->
+<!--        }-->
+<!--        /* End Sticky Footer CSS */-->
+
+<!--        .card {-->
+<!--            border: 1px solid var(&#45;&#45;dropbox-border);-->
+<!--            box-shadow: 0 4px 12px rgba(0,0,0,0.04);-->
+<!--            border-radius: 0.75rem;-->
+<!--        }-->
+<!--        .btn-primary {-->
+<!--            background-color: var(&#45;&#45;dropbox-blue);-->
+<!--            border-color: var(&#45;&#45;dropbox-blue);-->
+<!--            font-weight: 600;-->
+<!--            transition: all 0.2s ease;-->
+<!--        }-->
+<!--        .btn-primary:hover {-->
+<!--            background-color: #004ec2;-->
+<!--            border-color: #004ec2;-->
+<!--            box-shadow: 0 4px 10px rgba(0, 97, 255, 0.2);-->
+<!--        }-->
+<!--        .form-control:focus {-->
+<!--            border-color: var(&#45;&#45;dropbox-blue);-->
+<!--            box-shadow: 0 0 0 3px rgba(0, 97, 255, 0.15);-->
+<!--        }-->
+<!--        .icon-lg { font-size: 4rem; }-->
+<!--        .icon-pdf { color: #e63946; }-->
+<!--        .icon-image { color: #0077b6; }-->
+<!--        .icon-video { color: #52b69a; }-->
+<!--        .icon-word { color: #2b579a; }-->
+<!--        .icon-default { color: #6c757d; }-->
+<!--        .empty-state-icon { font-size: 5rem; color: #ced4da; }-->
+<!--        .navbar-brand { font-weight: 700; }-->
+<!--        .navbar-nav .nav-link {-->
+<!--            position: relative;-->
+<!--            font-weight: 600;-->
+<!--            padding-top: 0.75rem;-->
+<!--            padding-bottom: 0.75rem;-->
+<!--            transition: background-color 0.2s ease;-->
+<!--        }-->
+<!--        .navbar-nav .nav-link.active::after {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            bottom: 0;-->
+<!--            left: 0.5rem;-->
+<!--            right: 0.5rem;-->
+<!--            height: 3px;-->
+<!--            background-color: #ffffff;-->
+<!--            border-radius: 2px;-->
+<!--        }-->
+<!--        .navbar-nav .nav-link:hover {-->
+<!--            background-color: rgba(255, 255, 255, 0.1);-->
+<!--            border-radius: 0.5rem;-->
+<!--        }-->
+<!--        .profile-modal-icon { font-size: 6rem; color: var(&#45;&#45;dropbox-blue); }-->
+<!--        .modal-content { border-radius: 0.75rem; border: 0; }-->
+<!--        .modal-header { border-bottom: 0; }-->
+<!--        .modal-footer { border-top: 0; }-->
+<!--        .share-link-input {-->
+<!--            font-family: 'Courier New', Courier, monospace;-->
+<!--            font-size: 0.9rem;-->
+<!--            background-color: #f8f9fa;-->
+<!--        }-->
+<!--        .navbar-glass {-->
+<!--            background-color: rgba(0, 97, 255, 0.85);-->
+<!--            -webkit-backdrop-filter: blur(10px);-->
+<!--            backdrop-filter: blur(10px);-->
+<!--            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);-->
+<!--            border-bottom: 1px solid rgba(255, 255, 255, 0.1);-->
+<!--            transition: background-color 0.3s ease;-->
+<!--        }-->
+<!--        .navbar-user-dropdown {-->
+<!--            border-radius: 2rem;-->
+<!--            padding-left: 0.75rem !important;-->
+<!--            padding-right: 0.75rem !important;-->
+<!--            transition: background-color 0.2s ease;-->
+<!--        }-->
+<!--        .navbar-user-dropdown:hover,-->
+<!--        .navbar-user-dropdown:focus {-->
+<!--            background-color: rgba(255, 255, 255, 0.15);-->
+<!--        }-->
+<!--        #filePreviewModal .modal-dialog {-->
+<!--            max-width: 90vw;-->
+<!--            height: 90vh;-->
+<!--        }-->
+<!--         #filePreviewModal .modal-content,-->
+<!--         #filePreviewModal .modal-body {-->
+<!--            height: 100%;-->
+<!--         }-->
+<!--         #filePreviewEmbed {-->
+<!--            width: 100%;-->
+<!--            height: 100%;-->
+<!--            border: 0;-->
+<!--         }-->
+<!--         #filePreviewImage {-->
+<!--            max-width: 100%;-->
+<!--            max-height: 100%;-->
+<!--            object-fit: contain;-->
+<!--         }-->
+<!--        body.theme-default {-->
+<!--            background-color: var(&#45;&#45;dropbox-bg);-->
+<!--        }-->
+<!--        .theme-default .navbar-glass {-->
+<!--            background-color: rgba(0, 97, 255, 0.85);-->
+<!--        }-->
+<!--        body.theme-image {-->
+<!--            background-color: #f0f2f5;-->
+<!--        }-->
+<!--        .theme-image .navbar-glass {-->
+<!--            background-color: rgba(45, 62, 80, 0.85);-->
+<!--        }-->
+<!--        body.theme-pdf {-->
+<!--            background-color: #fdf2f2;-->
+<!--        }-->
+<!--        .theme-pdf .navbar-glass {-->
+<!--            background-color: rgba(192, 57, 43, 0.85);-->
+<!--        }-->
+<!--        body.theme-video {-->
+<!--            background-color: #f0f8f5;-->
+<!--        }-->
+<!--        .theme-video .navbar-glass {-->
+<!--            background-color: rgba(39, 174, 96, 0.85);-->
+<!--        }-->
+<!--        body.theme-word {-->
+<!--            background-color: #f0f5fb;-->
+<!--        }-->
+<!--        .theme-word .navbar-glass {-->
+<!--            background-color: rgba(43, 87, 154, 0.85);-->
+<!--        }-->
+
+<!--        .quota-bar-wrapper {-->
+<!--            background-color: #ffffff;-->
+<!--            padding: 0.75rem 0;-->
+<!--            border-bottom: 1px solid var(&#45;&#45;dropbox-border);-->
+<!--            box-shadow: 0 2px 4px rgba(0,0,0,0.02);-->
+<!--        }-->
+<!--        .quota-bar-wrapper .progress-bar {-->
+<!--            background-color: var(&#45;&#45;dropbox-blue);-->
+<!--        }-->
+
+<!--        .footer {-->
+<!--            background-color: #ffffff;-->
+<!--            border-top: 1px solid var(&#45;&#45;dropbox-border);-->
+<!--            padding: 2.5rem 0;-->
+<!--            margin-top: 4rem; /* Provides spacing on long pages */-->
+<!--            font-size: 0.9rem;-->
+<!--            color: #6c757d;-->
+<!--        }-->
+<!--        .footer-brand {-->
+<!--            font-weight: 700;-->
+<!--            color: #343a40;-->
+<!--            font-size: 1.1rem;-->
+<!--            margin-bottom: 0.5rem;-->
+<!--            display: inline-block;-->
+<!--        }-->
+<!--        .footer-brand .bi {-->
+<!--            color: var(&#45;&#45;dropbox-blue);-->
+<!--            margin-right: 0.25rem;-->
+<!--        }-->
+<!--        .footer strong {-->
+<!--            color: #343a40;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+
+<!--<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top">-->
+<!--    <div class="container">-->
+<!--        <a class="navbar-brand" th:href="@{/}"><i class="bi bi-safe"></i> FileStash</a>-->
+<!--        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">-->
+<!--            <span class="navbar-toggler-icon"></span>-->
+<!--        </button>-->
+<!--        <div class="collapse navbar-collapse" id="mainNavbar">-->
+<!--            <ul class="navbar-nav me-auto mb-2 mb-lg-0">-->
+<!--                <li class="nav-item">-->
+<!--                    <a class="nav-link" th:classappend="${activeFilter == null} ? 'active' : ''" th:href="@{/}"><i class="bi bi-files"></i> All Files</a>-->
+<!--                </li>-->
+<!--                <li class="nav-item">-->
+<!--                    <a class="nav-link" th:classappend="${activeFilter == 'image'} ? 'active' : ''" th:href="@{/?type=image}"><i class="bi bi-image"></i> Images</a>-->
+<!--                </li>-->
+<!--                <li class="nav-item">-->
+<!--                    <a class="nav-link" th:classappend="${activeFilter == 'pdf'} ? 'active' : ''" th:href="@{/?type=pdf}"><i class="bi bi-file-earmark-pdf"></i> PDFs</a>-->
+<!--                </li>-->
+<!--                <li class="nav-item">-->
+<!--                    <a class="nav-link" th:classappend="${activeFilter == 'video'} ? 'active' : ''" th:href="@{/?type=video}"><i class="bi bi-film"></i> Videos</a>-->
+<!--                </li>-->
+<!--                <li class="nav-item">-->
+<!--                    <a class="nav-link" th:classappend="${activeFilter == 'word'} ? 'active' : ''" th:href="@{/?type=word}"><i class="bi bi-file-earmark-word"></i> Word</a>-->
+<!--                </li>-->
+<!--            </ul>-->
+<!--            <ul class="navbar-nav">-->
+<!--                <li class="nav-item dropdown">-->
+<!--                    <a class="nav-link dropdown-toggle navbar-user-dropdown" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">-->
+<!--                        <i class="bi bi-person-circle"></i> <span sec:authentication="name">User</span>-->
+<!--                    </a>-->
+<!--                    <ul class="dropdown-menu dropdown-menu-end">-->
+<!--                        <li>-->
+<!--                            <a class="dropdown-item" href="#" id="viewProfileBtn">-->
+<!--                                <i class="bi bi-person-badge"></i> View Profile-->
+<!--                            </a>-->
+<!--                        </li>-->
+<!--                        <li><hr class="dropdown-divider"></li>-->
+<!--                        <li>-->
+<!--                            <form th:action="@{/logout}" method="post" class="d-inline">-->
+<!--                                <button type="submit" class="dropdown-item">-->
+<!--                                    <i class="bi bi-box-arrow-right"></i> Logout-->
+<!--                                </button>-->
+<!--                            </form>-->
+<!--                        </li>-->
+<!--                    </ul>-->
+<!--                </li>-->
+<!--            </ul>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</nav>-->
+
+<!--<div th:fragment="quota_bar" class="quota-bar-wrapper" id="quota-container" style="display: none;">-->
+<!--    <div class="container">-->
+<!--        <div class="progress" style="height: 10px;" role="progressbar" aria-label="Storage Quota" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">-->
+<!--            <div id="quota-progress-bar" class="progress-bar" style="width: 0%"></div>-->
+<!--        </div>-->
+<!--        <div class="text-center text-muted small mt-1" id="quota-text">-->
+<!--            Loading quota...-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--<footer th:fragment="footer" class="footer">-->
+<!--    <div class="container">-->
+<!--        <div class="row align-items-center">-->
+<!--            <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">-->
+<!--                <span class="footer-brand"><i class="bi bi-safe"></i> FileStash</span>-->
+<!--                <p class="mb-0">A modern cloud storage solution built with Spring Boot, Spring Security, & Thymeleaf.</p>-->
+<!--            </div>-->
+<!--            <div class="col-md-6 text-center text-md-end">-->
+<!--                <strong>Shriram Patidar</strong><br>-->
+<!--                <span>MCA Student, NIT Raipur</span>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</footer>-->
+
+<!--<div th:fragment="user_profile_modal">-->
+<!--    <div class="modal fade" id="userProfileModal" tabindex="-1" aria-labelledby="userProfileModalLabel" aria-hidden="true">-->
+<!--        <div class="modal-dialog modal-dialog-centered">-->
+<!--            <div class="modal-content">-->
+<!--                <div class="modal-header">-->
+<!--                    <h5 class="modal-title" id="userProfileModalLabel">My Profile</h5>-->
+<!--                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>-->
+<!--                </div>-->
+<!--                <div class="modal-body text-center p-4">-->
+<!--                    <i class="bi bi-person-circle profile-modal-icon mb-3"></i>-->
+<!--                    <h2 class="h4" id="modalUserName">Loading...</h2>-->
+<!--                    <p class="text-muted" id="modalUserEmail">Loading...</p>-->
+<!--                    <hr class="my-3">-->
+<!--                    <h6 class="text-start text-muted small">ABOUT ME</h6>-->
+<!--                    <p class="text-start" id="modalUserAbout" style="white-space: pre-wrap;">Loading...</p>-->
+<!--                </div>-->
+<!--                <div class="modal-footer">-->
+<!--                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--<div th:fragment="file_share_modal">-->
+<!--    <div class="modal fade" id="fileShareModal" tabindex="-1" aria-labelledby="fileShareModalLabel" aria-hidden="true">-->
+<!--        <div class="modal-dialog modal-dialog-centered">-->
+<!--            <div class="modal-content">-->
+<!--                <div class="modal-header">-->
+<!--                    <h5 class="modal-title" id="fileShareModalLabel">Share File</h5>-->
+<!--                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>-->
+<!--                </div>-->
+<!--                <div class="modal-body p-4">-->
+<!--                    <p>Anyone with this public link can view the file.</p>-->
+<!--                    <div id="share-link-loading" class="text-center">-->
+<!--                        <div class="spinner-border" role="status">-->
+<!--                            <span class="visually-hidden">Loading...</span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <div id="share-link-content" class="input-group" style="display: none;">-->
+<!--                        <input type="text" class="form-control share-link-input" id="shareLinkInput" readonly>-->
+<!--                        <button class="btn btn-outline-secondary" type="button" id="copyShareLinkBtn">-->
+<!--                            <i class="bi bi-clipboard"></i>-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                    <div id="share-link-error" class="alert alert-danger" style="display: none;"></div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--<div th:fragment="file_preview_modal">-->
+<!--    <div class="modal fade" id="filePreviewModal" tabindex="-1" aria-labelledby="filePreviewModalLabel" aria-hidden="true">-->
+<!--        <div class="modal-dialog modal-dialog-centered modal-xl">-->
+<!--            <div class="modal-content">-->
+<!--                <div class="modal-header">-->
+<!--                    <h5 class="modal-title" id="filePreviewModalLabel">File Preview</h5>-->
+<!--                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>-->
+<!--                </div>-->
+<!--                <div class="modal-body p-0 text-center">-->
+<!--                    <embed id="filePreviewEmbed" src="" type="" style="display: none;"/>-->
+<!--                    <img id="filePreviewImage" src="" alt="Image preview" style="display: none;"/>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+
+<!--<div th:fragment="common_scripts">-->
+<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>-->
+
+<!--    <script th:inline="javascript">-->
+<!--        // Helper function-->
+<!--        function formatBytes(bytes, decimals = 2) {-->
+<!--            if (bytes === 0) return '0 Bytes';-->
+<!--            const k = 1024;-->
+<!--            const dm = decimals < 0 ? 0 : decimals;-->
+<!--            const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];-->
+<!--            const i = Math.floor(Math.log(bytes) / Math.log(k));-->
+<!--            return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];-->
+<!--        }-->
+
+<!--        // Global function to fetch user data-->
+<!--        function fetchUserData(onSuccess, onError) {-->
+<!--            fetch('/api/user/me')-->
+<!--                .then(response => {-->
+<!--                    if (!response.ok) {-->
+<!--                        throw new Error('Network response was not ok: ' + response.status);-->
+<!--                    }-->
+<!--                    return response.json();-->
+<!--                })-->
+<!--                .then(userData => {-->
+<!--                    onSuccess(userData);-->
+<!--                })-->
+<!--                .catch(error => {-->
+<!--                    console.error('Error fetching user data:', error);-->
+<!--                    onError(error);-->
+<!--                });-->
+<!--        }-->
+
+<!--        document.addEventListener('DOMContentLoaded', function() {-->
+
+<!--            // -&#45;&#45; 1. View Profile Modal Logic (Runs on ALL pages) -&#45;&#45;-->
+<!--            const viewProfileBtn = document.getElementById('viewProfileBtn');-->
+<!--            const userModalElement = document.getElementById('userProfileModal');-->
+
+<!--            if (viewProfileBtn && userModalElement) {-->
+<!--                const userModal = new bootstrap.Modal(userModalElement);-->
+<!--                const modalUserName = document.getElementById('modalUserName');-->
+<!--                const modalUserEmail = document.getElementById('modalUserEmail');-->
+<!--                const modalUserAbout = document.getElementById('modalUserAbout');-->
+
+<!--                viewProfileBtn.addEventListener('click', function(event) {-->
+<!--                    event.preventDefault();-->
+<!--                    modalUserName.innerText = 'Loading...';-->
+<!--                    modalUserEmail.innerText = 'Loading...';-->
+<!--                    modalUserAbout.innerText = '...';-->
+<!--                    userModal.show();-->
+
+<!--                    fetchUserData(-->
+<!--                        function(userData) {-->
+<!--                            modalUserName.innerText = userData.username;-->
+<!--                            modalUserEmail.innerText = userData.email;-->
+<!--                            modalUserAbout.innerText = userData.about || 'No description provided.';-->
+<!--                        },-->
+<!--                        function(error) {-->
+<!--                            modalUserName.innerText = 'Error';-->
+<!--                            modalUserEmail.innerText = 'Could not load profile.';-->
+<!--                            modalUserAbout.innerText = '';-->
+<!--                        }-->
+<!--                    );-->
+<!--                });-->
+<!--            }-->
+
+<!--            // -&#45;&#45; 2. Quota Bar Logic (Only runs if bar exists) -&#45;&#45;-->
+<!--            const quotaContainer = document.getElementById('quota-container');-->
+<!--            if (quotaContainer) {-->
+<!--                const quotaProgressBar = document.getElementById('quota-progress-bar');-->
+<!--                const quotaText = document.getElementById('quota-text');-->
+
+<!--                quotaContainer.style.display = 'block';-->
+
+<!--                fetchUserData(-->
+<!--                    function(userData) {-->
+<!--                        const used = userData.totalStorageUsed;-->
+<!--                        const max = userData.maxQuota;-->
+<!--                        const percent = (used / max) * 100;-->
+<!--                        const left = max - used; // Calculate 'left'-->
+
+<!--                        quotaProgressBar.style.width = percent + '%';-->
+<!--                        quotaProgressBar.setAttribute('aria-valuenow', percent);-->
+
+<!--                        // Updated text-->
+<!--                        quotaText.innerText = `${formatBytes(used)} of ${formatBytes(max)} used (${formatBytes(left)} left)`;-->
+
+<!--                        if (percent > 90) quotaProgressBar.classList.add('bg-danger');-->
+<!--                        else if (percent > 70) quotaProgressBar.classList.add('bg-warning');-->
+<!--                        else {-->
+<!--                            quotaProgressBar.classList.remove('bg-danger', 'bg-warning');-->
+<!--                            quotaProgressBar.style.backgroundColor = 'var(&#45;&#45;dropbox-blue)';-->
+<!--                        }-->
+<!--                    },-->
+<!--                    function(error) {-->
+<!--                        quotaText.innerText = 'Could not load quota';-->
+<!--                        quotaProgressBar.style.width = '100%';-->
+<!--                        quotaProgressBar.classList.add('bg-danger');-->
+<!--                    }-->
+<!--                );-->
+<!--            }-->
+
+<!--            // -&#45;&#45; 3. Upload Button Spinner (unchanged) -&#45;&#45;-->
+<!--            const uploadForm = document.getElementById('uploadForm');-->
+<!--            if (uploadForm) {-->
+<!--                uploadForm.addEventListener('submit', function() {-->
+<!--                    const uploadBtn = document.getElementById('uploadBtn');-->
+<!--                    const uploadSpinner = document.getElementById('uploadSpinner');-->
+<!--                    uploadBtn.disabled = true;-->
+<!--                    uploadSpinner.classList.remove('d-none');-->
+<!--                });-->
+<!--            }-->
+
+<!--            // -&#45;&#45; 4. File Share Modal -&#45;&#45;-->
+<!--            const shareModalElement = document.getElementById('fileShareModal');-->
+<!--            if (shareModalElement) {-->
+<!--                const shareModal = new bootstrap.Modal(shareModalElement);-->
+<!--                const loadingSpinner = document.getElementById('share-link-loading');-->
+<!--                const contentDiv = document.getElementById('share-link-content');-->
+<!--                const errorDiv = document.getElementById('share-link-error');-->
+<!--                const shareInput = document.getElementById('shareLinkInput');-->
+<!--                const copyBtn = document.getElementById('copyShareLinkBtn');-->
+
+<!--                // This listener needs to be on 'document' to catch clicks on buttons-->
+<!--                // that are loaded by Thymeleaf on the index page.-->
+<!--                document.addEventListener('click', function(event) {-->
+<!--                    // Check if the clicked element is a share button-->
+<!--                    if (event.target.matches('.btn-share') || event.target.closest('.btn-share')) {-->
+<!--                        event.preventDefault();-->
+<!--                        const button = event.target.matches('.btn-share') ? event.target : event.target.closest('.btn-share');-->
+<!--                        const fileId = button.dataset.fileId;-->
+
+<!--                        loadingSpinner.style.display = 'block';-->
+<!--                        contentDiv.style.display = 'none';-->
+<!--                        errorDiv.style.display = 'none';-->
+<!--                        shareInput.value = '';-->
+<!--                        copyBtn.innerHTML = '<i class="bi bi-clipboard"></i>';-->
+<!--                        shareModal.show();-->
+
+<!--                        fetch(`/api/files/${fileId}/share`, { method: 'POST' })-->
+<!--                        .then(response => response.json())-->
+<!--                        .then(data => {-->
+<!--                            if (data.shareUrl) {-->
+<!--                                shareInput.value = data.shareUrl;-->
+<!--                                loadingSpinner.style.display = 'none';-->
+<!--                                contentDiv.style.display = 'flex';-->
+<!--                            } else { throw new Error(data.error || 'Unknown error'); }-->
+<!--                        })-->
+<!--                        .catch(err => {-->
+<!--                            errorDiv.innerText = `Error: ${err.message}`;-->
+<!--                            loadingSpinner.style.display = 'none';-->
+<!--                            errorDiv.style.display = 'block';-->
+<!--                        });-->
+<!--                    }-->
+<!--                });-->
+
+<!--                copyBtn.addEventListener('click', () => {-->
+<!--                    shareInput.select();-->
+<!--                    document.execCommand('copy');-->
+<!--                    copyBtn.innerHTML = '<i class="bi bi-check-lg"></i>';-->
+<!--                    setTimeout(() => { copyBtn.innerHTML = '<i class="bi bi-clipboard"></i>'; }, 2000);-->
+<!--                });-->
+<!--            }-->
+
+<!--            // -&#45;&#45; 5. File Preview Modal Logic -&#45;&#45;-->
+<!--            const previewModalElement = document.getElementById('filePreviewModal');-->
+<!--            if(previewModalElement) {-->
+<!--                const previewModal = new bootstrap.Modal(previewModalElement);-->
+<!--                const modalTitle = document.getElementById('filePreviewModalLabel');-->
+<!--                const previewEmbed = document.getElementById('filePreviewEmbed');-->
+<!--                const previewImage = document.getElementById('filePreviewImage');-->
+
+<!--                // Same as share button, listen on the document-->
+<!--                document.addEventListener('click', function(event) {-->
+<!--                    if (event.target.matches('.btn-view') || event.target.closest('.btn-view')) {-->
+<!--                        event.preventDefault();-->
+<!--                        const btn = event.target.matches('.btn-view') ? event.target : event.target.closest('.btn-view');-->
+<!--                        const url = btn.href;-->
+<!--                        const contentType = btn.dataset.contentType;-->
+<!--                        const title = btn.dataset.fileName;-->
+
+<!--                        modalTitle.innerText = title;-->
+<!--                        previewEmbed.style.display = 'none';-->
+<!--                        previewImage.style.display = 'none';-->
+
+<!--                        if (contentType.startsWith('image/')) {-->
+<!--                            previewImage.src = url;-->
+<!--                            previewImage.style.display = 'block';-->
+<!--                            previewModal.show();-->
+<!--                        }-->
+<!--                        else if (contentType === 'application/pdf' || contentType.startsWith('text/')) {-->
+<!--                            previewEmbed.src = url;-->
+<!--                            previewEmbed.type = contentType;-->
+<!--                            previewEmbed.style.display = 'block';-->
+<!--                            previewModal.show();-->
+<!--                        }-->
+<!--                        else {-->
+<!--                            window.open(url, '_blank');-->
+<!--                        }-->
+<!--                    }-->
+<!--                });-->
+<!--            }-->
+<!--        });-->
+<!--    </script>-->
+<!--</div>-->
+
+<!--</html>-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="common_header(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} ?: 'FileStash'">FileStash</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+
+    <style>
+        :root {
+            --dropbox-blue: #0061ff;
+            --dropbox-bg: #f7f9fa;
+            --dropbox-border: #e6e8eb;
+        }
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--dropbox-bg);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Sticky Footer CSS */
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .page-content {
+            flex-grow: 1;
+        }
+        /* End Sticky Footer CSS */
+
+        .card {
+            border: 1px solid var(--dropbox-border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border-radius: 0.75rem;
+        }
+        .btn-primary {
+            background-color: var(--dropbox-blue);
+            border-color: var(--dropbox-blue);
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #004ec2;
+            border-color: #004ec2;
+            box-shadow: 0 4px 10px rgba(0, 97, 255, 0.2);
+        }
+        .form-control:focus {
+            border-color: var(--dropbox-blue);
+            box-shadow: 0 0 0 3px rgba(0, 97, 255, 0.15);
+        }
+        .icon-lg { font-size: 4rem; }
+        .icon-pdf { color: #e63946; }
+        .icon-image { color: #0077b6; }
+        .icon-video { color: #52b69a; }
+        .icon-word { color: #2b579a; }
+        .icon-default { color: #6c757d; }
+        .empty-state-icon { font-size: 5rem; color: #ced4da; }
+        .navbar-brand { font-weight: 700; }
+        .navbar-nav .nav-link {
+            position: relative;
+            font-weight: 600;
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            transition: background-color 0.2s ease;
+        }
+        .navbar-nav .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0.5rem;
+            right: 0.5rem;
+            height: 3px;
+            background-color: #ffffff;
+            border-radius: 2px;
+        }
+        .navbar-nav .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+        }
+        .profile-modal-icon { font-size: 6rem; color: var(--dropbox-blue); }
+        .modal-content { border-radius: 0.75rem; border: 0; }
+        .modal-header { border-bottom: 0; }
+        .modal-footer { border-top: 0; }
+        .share-link-input {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            background-color: #f8f9fa;
+        }
+        .navbar-glass {
+            background-color: rgba(0, 97, 255, 0.85);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background-color 0.3s ease;
+        }
+        .navbar-user-dropdown {
+            border-radius: 2rem;
+            padding-left: 0.75rem !important;
+            padding-right: 0.75rem !important;
+            transition: background-color 0.2s ease;
+        }
+        .navbar-user-dropdown:hover,
+        .navbar-user-dropdown:focus {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        #filePreviewModal .modal-dialog {
+            max-width: 90vw;
+            height: 90vh;
+        }
+         #filePreviewModal .modal-content,
+         #filePreviewModal .modal-body {
+            height: 100%;
+         }
+         #filePreviewEmbed {
+            width: 100%;
+            height: 100%;
+            border: 0;
+         }
+         #filePreviewImage {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+         }
+
+        /* Style for the Word document preview */
+         #filePreviewHtml {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto; /* Add scrollbar */
+            padding: 2rem;
+            background-color: #ffffff;
+            text-align: left;
+         }
+
+        body.theme-default {
+            background-color: var(--dropbox-bg);
+        }
+        .theme-default .navbar-glass {
+            background-color: rgba(0, 97, 255, 0.85);
+        }
+        body.theme-image {
+            background-color: #f0f2f5;
+        }
+        .theme-image .navbar-glass {
+            background-color: rgba(45, 62, 80, 0.85);
+        }
+        body.theme-pdf {
+            background-color: #fdf2f2;
+        }
+        .theme-pdf .navbar-glass {
+            background-color: rgba(192, 57, 43, 0.85);
+        }
+        body.theme-video {
+            background-color: #f0f8f5;
+        }
+        .theme-video .navbar-glass {
+            background-color: rgba(39, 174, 96, 0.85);
+        }
+        body.theme-word {
+            background-color: #f0f5fb;
+        }
+        .theme-word .navbar-glass {
+            background-color: rgba(43, 87, 154, 0.85);
+        }
+
+        .quota-bar-wrapper {
+            background-color: #ffffff;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--dropbox-border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .quota-bar-wrapper .progress-bar {
+            background-color: var(--dropbox-blue);
+        }
+
+        .footer {
+            background-color: #ffffff;
+            border-top: 1px solid var(--dropbox-border);
+            padding: 2.5rem 0;
+            margin-top: 4rem; /* Provides spacing on long pages */
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        .footer-brand {
+            font-weight: 700;
+            color: #343a40;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .footer-brand .bi {
+            color: var(--dropbox-blue);
+            margin-right: 0.25rem;
+        }
+        .footer strong {
+            color: #343a40;
+        }
+    </style>
+</head>
+
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}"><i class="bi bi-safe"></i> FileStash</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activeFilter == null} ? 'active' : ''" th:href="@{/}"><i class="bi bi-files"></i> All Files</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activeFilter == 'image'} ? 'active' : ''" th:href="@{/?type=image}"><i class="bi bi-image"></i> Images</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activeFilter == 'pdf'} ? 'active' : ''" th:href="@{/?type=pdf}"><i class="bi bi-file-earmark-pdf"></i> PDFs</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activeFilter == 'video'} ? 'active' : ''" th:href="@{/?type=video}"><i class="bi bi-film"></i> Videos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activeFilter == 'word'} ? 'active' : ''" th:href="@{/?type=word}"><i class="bi bi-file-earmark-word"></i> Word</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle navbar-user-dropdown" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i> <span sec:authentication="name">User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="#" id="viewProfileBtn">
+                                <i class="bi bi-person-badge"></i> View Profile
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form th:action="@{/logout}" method="post" class="d-inline">
+                                <button type="submit" class="dropdown-item">
+                                    <i class="bi bi-box-arrow-right"></i> Logout
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div th:fragment="quota_bar" class="quota-bar-wrapper" id="quota-container" style="display: none;">
+    <div class="container">
+        <div class="progress" style="height: 10px;" role="progressbar" aria-label="Storage Quota" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div id="quota-progress-bar" class="progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="text-center text-muted small mt-1" id="quota-text">
+            Loading quota...
+        </div>
+    </div>
+</div>
+
+<footer th:fragment="footer" class="footer">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                <span class="footer-brand"><i class="bi bi-safe"></i> FileStash</span>
+                <p class="mb-0">A modern cloud storage solution built with Spring Boot, Spring Security, & Thymeleaf.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <strong>Shriram Patidar</strong><br>
+                <span>MCA Student, NIT Raipur</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div th:fragment="user_profile_modal">
+    <div class="modal fade" id="userProfileModal" tabindex="-1" aria-labelledby="userProfileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="userProfileModalLabel">My Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <i class="bi bi-person-circle profile-modal-icon mb-3"></i>
+                    <h2 class="h4" id="modalUserName">Loading...</h2>
+                    <p class="text-muted" id="modalUserEmail">Loading...</p>
+                    <hr class="my-3">
+                    <h6 class="text-start text-muted small">ABOUT ME</h6>
+                    <p class="text-start" id="modalUserAbout" style="white-space: pre-wrap;">Loading...</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="file_share_modal">
+    <div class="modal fade" id="fileShareModal" tabindex="-1" aria-labelledby="fileShareModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="fileShareModalLabel">Share File</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p>Anyone with this public link can view the file.</p>
+                    <div id="share-link-loading" class="text-center">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <div id="share-link-content" class="input-group" style="display: none;">
+                        <input type="text" class="form-control share-link-input" id="shareLinkInput" readonly>
+                        <button class="btn btn-outline-secondary" type="button" id="copyShareLinkBtn">
+                            <i class="bi bi-clipboard"></i>
+                        </button>
+                    </div>
+                    <div id="share-link-error" class="alert alert-danger" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="file_preview_modal">
+    <div class="modal fade" id="filePreviewModal" tabindex="-1" aria-labelledby="filePreviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="filePreviewModalLabel">File Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0 text-center">
+                    <embed id="filePreviewEmbed" src="" type="" style="display: none;"/>
+                    <img id="filePreviewImage" src="" alt="Image preview" style="display: none;"/>
+                    <div id="filePreviewHtml" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div th:fragment="common_scripts">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script th:inline="javascript">
+        // Helper function
+        function formatBytes(bytes, decimals = 2) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const dm = decimals < 0 ? 0 : decimals;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+        }
+
+        // Global function to fetch user data
+        function fetchUserData(onSuccess, onError) {
+            fetch('/api/user/me')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok: ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(userData => {
+                    onSuccess(userData);
+                })
+                .catch(error => {
+                    console.error('Error fetching user data:', error);
+                    onError(error);
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- 1. View Profile Modal Logic (Runs on ALL pages) ---
+            const viewProfileBtn = document.getElementById('viewProfileBtn');
+            const userModalElement = document.getElementById('userProfileModal');
+
+            if (viewProfileBtn && userModalElement) {
+                const userModal = new bootstrap.Modal(userModalElement);
+                const modalUserName = document.getElementById('modalUserName');
+                const modalUserEmail = document.getElementById('modalUserEmail');
+                const modalUserAbout = document.getElementById('modalUserAbout');
+
+                viewProfileBtn.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    modalUserName.innerText = 'Loading...';
+                    modalUserEmail.innerText = 'Loading...';
+                    modalUserAbout.innerText = '...';
+                    userModal.show();
+
+                    fetchUserData(
+                        function(userData) {
+                            modalUserName.innerText = userData.username;
+                            modalUserEmail.innerText = userData.email;
+                            modalUserAbout.innerText = userData.about || 'No description provided.';
+                        },
+                        function(error) {
+                            modalUserName.innerText = 'Error';
+                            modalUserEmail.innerText = 'Could not load profile.';
+                            modalUserAbout.innerText = '';
+                        }
+                    );
+                });
+            }
+
+            // --- 2. Quota Bar Logic (Only runs if bar exists) ---
+            const quotaContainer = document.getElementById('quota-container');
+            if (quotaContainer) {
+                const quotaProgressBar = document.getElementById('quota-progress-bar');
+                const quotaText = document.getElementById('quota-text');
+
+                quotaContainer.style.display = 'block';
+
+                fetchUserData(
+                    function(userData) {
+                        const used = userData.totalStorageUsed;
+                        const max = userData.maxQuota;
+                        const percent = (used / max) * 100;
+                        const left = max - used; // Calculate 'left'
+
+                        quotaProgressBar.style.width = percent + '%';
+                        quotaProgressBar.setAttribute('aria-valuenow', percent);
+
+                        // Updated text
+                        quotaText.innerText = `${formatBytes(used)} of ${formatBytes(max)} used (${formatBytes(left)} left)`;
+
+                        if (percent > 90) quotaProgressBar.classList.add('bg-danger');
+                        else if (percent > 70) quotaProgressBar.classList.add('bg-warning');
+                        else {
+                            quotaProgressBar.classList.remove('bg-danger', 'bg-warning');
+                            quotaProgressBar.style.backgroundColor = 'var(--dropbox-blue)';
+                        }
+                    },
+                    function(error) {
+                        quotaText.innerText = 'Could not load quota';
+                        quotaProgressBar.style.width = '100%';
+                        quotaProgressBar.classList.add('bg-danger');
+                    }
+                );
+            }
+
+            // --- 3. Upload Button Spinner ---
+            const uploadForm = document.getElementById('uploadForm');
+            if (uploadForm) {
+                uploadForm.addEventListener('submit', function() {
+                    const uploadBtn = document.getElementById('uploadBtn');
+                    const uploadSpinner = document.getElementById('uploadSpinner');
+                    uploadBtn.disabled = true;
+                    uploadSpinner.classList.remove('d-none');
+                });
+            }
+
+            // --- 4. File Share Modal ---
+            const shareModalElement = document.getElementById('fileShareModal');
+            if (shareModalElement) {
+                const shareModal = new bootstrap.Modal(shareModalElement);
+                const loadingSpinner = document.getElementById('share-link-loading');
+                const contentDiv = document.getElementById('share-link-content');
+                const errorDiv = document.getElementById('share-link-error');
+                const shareInput = document.getElementById('shareLinkInput');
+                const copyBtn = document.getElementById('copyShareLinkBtn');
+
+                document.addEventListener('click', function(event) {
+                    if (event.target.matches('.btn-share') || event.target.closest('.btn-share')) {
+                        event.preventDefault();
+                        const button = event.target.matches('.btn-share') ? event.target : event.target.closest('.btn-share');
+                        const fileId = button.dataset.fileId;
+
+                        loadingSpinner.style.display = 'block';
+                        contentDiv.style.display = 'none';
+                        errorDiv.style.display = 'none';
+                        shareInput.value = '';
+                        copyBtn.innerHTML = '<i class="bi bi-clipboard"></i>';
+                        shareModal.show();
+
+                        fetch(`/api/files/${fileId}/share`, { method: 'POST' })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.shareUrl) {
+                                shareInput.value = data.shareUrl;
+                                loadingSpinner.style.display = 'none';
+                                contentDiv.style.display = 'flex';
+                            } else { throw new Error(data.error || 'Unknown error'); }
+                        })
+                        .catch(err => {
+                            errorDiv.innerText = `Error: ${err.message}`;
+                            loadingSpinner.style.display = 'none';
+                            errorDiv.style.display = 'block';
+                        });
+                    }
+                });
+
+                copyBtn.addEventListener('click', () => {
+                    shareInput.select();
+                    document.execCommand('copy');
+                    copyBtn.innerHTML = '<i class="bi bi-check-lg"></i>';
+                    setTimeout(() => { copyBtn.innerHTML = '<i class="bi bi-clipboard"></i>'; }, 2000);
+                });
+            }
+
+            // --- 5. File Preview Modal Logic ---
+            const previewModalElement = document.getElementById('filePreviewModal');
+            if(previewModalElement) {
+                const previewModal = new bootstrap.Modal(previewModalElement);
+                const modalTitle = document.getElementById('filePreviewModalLabel');
+                const previewEmbed = document.getElementById('filePreviewEmbed');
+                const previewImage = document.getElementById('filePreviewImage');
+                const previewHtml = document.getElementById('filePreviewHtml'); // Get the new div
+
+                document.addEventListener('click', function(event) {
+                    if (event.target.matches('.btn-view') || event.target.closest('.btn-view')) {
+                        event.preventDefault();
+                        const btn = event.target.matches('.btn-view') ? event.target : event.target.closest('.btn-view');
+                        const url = btn.href;
+                        const contentType = btn.dataset.contentType;
+                        const title = btn.dataset.fileName;
+
+                        modalTitle.innerText = title;
+                        previewEmbed.style.display = 'none';
+                        previewImage.style.display = 'none';
+                        previewHtml.style.display = 'none';
+                        previewHtml.innerHTML = '';
+
+                        if (contentType.startsWith('image/')) {
+                            previewImage.src = url;
+                            previewImage.style.display = 'block';
+                            previewModal.show();
+                        }
+                        else if (contentType === 'application/pdf' || contentType.startsWith('text/')) {
+                            previewEmbed.src = url;
+                            previewEmbed.type = contentType;
+                            previewEmbed.style.display = 'block';
+                            previewModal.show();
+                        }
+                        else if (contentType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+                            previewHtml.style.display = 'block';
+                            previewHtml.innerHTML = '<div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading document...</span></div>';
+                            previewModal.show();
+
+                            fetch(url)
+                                .then(response => response.arrayBuffer())
+                                .then(arrayBuffer => {
+                                    mammoth.convertToHtml({ arrayBuffer: arrayBuffer })
+                                        .then(result => {
+                                            previewHtml.innerHTML = result.value;
+                                        })
+                                        .catch(err => {
+                                            console.error("Mammoth.js error:", err);
+                                            previewHtml.innerHTML = '<div class="alert alert-danger">Could not preview this file.</div>';
+                                        });
+                                })
+                                .catch(err => {
+                                    console.error("Fetch error:", err);
+                                    previewHtml.innerHTML = '<div class="alert alert-danger">Could not load file.</div>';
+                                });
+                        }
+                        else {
+                            window.open(url, '_blank');
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</div>
+
+</html>
